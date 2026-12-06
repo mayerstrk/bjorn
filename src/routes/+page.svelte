@@ -1,19 +1,98 @@
 <script lang="ts">
-	import HomeSideBar from '$lib/components/home/home-side-bar.svelte';
-	import Main from '$lib/components/home/home-main.svelte';
+	import {
+		name,
+		headline,
+		location,
+		links,
+		summary,
+		roles,
+		skills,
+		education
+	} from '$lib/data/cv';
 </script>
 
 <svelte:head>
-	<title>Mayer Starkman - Fullstack Software Engineer</title>
-	<meta
-		name="description"
-		content="Mayer Starkman - Software and Network Engineer, Product Lead and Designer based in Tel-Aviv"
-	/>
+	<title>{name} · {headline}</title>
+	<meta name="description" content="{name}, {headline}. {location}." />
 </svelte:head>
 
-<div
-	class="scrollbar-hidden flex h-full w-full flex-col lg:flex-row lg:overflow-y-auto"
->
-	<HomeSideBar />
-	<Main />
-</div>
+<main class="mx-auto w-full max-w-[44rem] px-6 pb-24 pt-16 md:px-10 md:pt-28">
+	<header class="flex flex-col gap-1">
+		<h1 class="m-0 text-2xl leading-8 text-ink lg:text-[2rem] lg:leading-10">
+			{name}
+		</h1>
+		<p class="m-0 text-ink-2">{headline} · {location}</p>
+		<ul class="m-0 mt-3 flex list-none gap-6 p-0 text-sm">
+			{#each links as link}
+				<li>
+					<a
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink hover:decoration-ink"
+					>
+						{link.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</header>
+
+	<section class="mt-16 flex flex-col gap-4">
+		{#each summary as paragraph}
+			<p class="m-0">{paragraph}</p>
+		{/each}
+	</section>
+
+	<section class="mt-20">
+		<h2 class="m-0 mb-8 border-b border-rule pb-2 text-sm font-normal uppercase tracking-wider text-ink-3">Experience</h2>
+		<ol class="m-0 flex list-none flex-col gap-12 p-0">
+			{#each roles as role}
+				<li>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6">
+						<h3 class="m-0 text-base font-normal text-ink">
+							{role.title}, {role.organization}
+						</h3>
+						<span class="whitespace-nowrap text-sm tabular-nums text-ink-3">
+							{role.period}
+						</span>
+					</div>
+					<p class="m-0 text-sm text-ink-3">{role.location}</p>
+					<ul class="m-0 mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-ink-2 marker:text-rule-2">
+						{#each role.points as point}
+							<li>{point}</li>
+						{/each}
+					</ul>
+				</li>
+			{/each}
+		</ol>
+	</section>
+
+	<section class="mt-20">
+		<h2 class="m-0 mb-8 border-b border-rule pb-2 text-sm font-normal uppercase tracking-wider text-ink-3">Skills</h2>
+		<dl class="m-0 grid grid-cols-1 gap-x-6 gap-y-3 text-sm md:grid-cols-[9rem_1fr]">
+			{#each skills as group}
+				<dt class="text-ink">{group.area}</dt>
+				<dd class="m-0 text-ink-2 max-md:mb-2">{group.items.join(', ')}</dd>
+			{/each}
+		</dl>
+	</section>
+
+	<section class="mt-20">
+		<h2 class="m-0 mb-8 border-b border-rule pb-2 text-sm font-normal uppercase tracking-wider text-ink-3">Education</h2>
+		<ul class="m-0 flex list-none flex-col gap-6 p-0 text-sm">
+			{#each education as study}
+				<li>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6">
+						<span class="text-ink">{study.subject}, {study.institution}</span>
+						<span class="whitespace-nowrap tabular-nums text-ink-3">{study.period}</span>
+					</div>
+					{#if study.note}
+						<p class="m-0 mt-1 text-ink-2">{study.note}</p>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</section>
+</main>
+
