@@ -69,12 +69,6 @@
 							href="/works">Works</a
 						>
 					</li>
-					<li>
-						<a
-							class:active-route={$page.url.pathname === '/thoughts'}
-							href="/thoughts">Thoughts</a
-						>
-					</li>
 				</ul>
 			</nav>
 		</div>
