@@ -25,6 +25,93 @@
 		U+2215, U+FEFF, U+FFFD;
 }
 
+/* The toolbelt: one monochrome, ornamental line of tools. It scrolls
+   sideways instead of wrapping; the fade at each edge is the scroll cue. */
+.toolbelt {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	gap: 0.9rem 1.1rem;
+	color: rgb(224 222 244 / 0.48);
+	scrollbar-width: none;
+	mask-image: linear-gradient(
+		to right,
+		transparent,
+		black 1.5rem,
+		black calc(100% - 1.5rem),
+		transparent
+	);
+	-webkit-mask-image: linear-gradient(
+		to right,
+		transparent,
+		black 1.5rem,
+		black calc(100% - 1.5rem),
+		transparent
+	);
+}
+
+.toolbelt::-webkit-scrollbar {
+	display: none;
+}
+
+/* Only fade the edge that still has more content beyond it. */
+.toolbelt.at-start {
+	mask-image: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
+	-webkit-mask-image: linear-gradient(
+		to right,
+		black calc(100% - 1.5rem),
+		transparent
+	);
+}
+
+.toolbelt.at-end {
+	mask-image: linear-gradient(to right, transparent, black 1.5rem);
+	-webkit-mask-image: linear-gradient(to right, transparent, black 1.5rem);
+}
+
+.toolbelt.at-start.at-end {
+	mask-image: none;
+	-webkit-mask-image: none;
+}
+
+.toolbelt .item {
+	display: inline-flex;
+	align-items: center;
+	transition:
+		color 600ms ease,
+		filter 600ms ease;
+}
+
+.toolbelt .item:hover {
+	color: rgb(235 188 186 / 0.9);
+	filter: drop-shadow(0 0 5px rgb(235 188 186 / 0.35));
+}
+
+.toolbelt svg {
+	width: 0.85em;
+	height: 0.85em;
+	fill: currentColor;
+}
+
+/* One readout under the line: shows the hovered tool's name, slow and
+   low-motion. */
+.toolbelt-wrap .readout {
+	display: block;
+	margin-top: 0.5rem;
+	min-height: 1.1em;
+	color: rgb(224 222 244 / 0.62);
+	font-size: 0.875rem;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	opacity: 0;
+	transition: opacity 700ms ease;
+}
+
+.toolbelt-wrap.is-on .readout {
+	opacity: 1;
+}
+
 /* Rose Pine, the WezTerm theme, for the window. */
 :root {
 	color-scheme: dark;
