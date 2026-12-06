@@ -44,7 +44,7 @@
 	background: #1a2133 url('/images/wallpaper-blurred.webp') center / cover fixed;
 }
 
-/* The terminal window over it, at the WezTerm window opacity. */
+/* The terminal window over it, full screen, at the WezTerm window opacity. */
 .window {
 	background: var(--window);
 }
