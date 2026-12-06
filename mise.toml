@@ -1,0 +1,7 @@
+# The toolchain this repo needs, declared once. Exact pins: these are build
+# inputs. pnpm is newer than the VM's global 10.11.0 because the supply chain
+# settings in pnpm-workspace.yaml need 10.26 or later.
+
+[tools]
+node = "24.17.0"
+pnpm = "10.34.9"

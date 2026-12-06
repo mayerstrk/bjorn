@@ -1,26 +1,32 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer base {
+:root {
+	color-scheme: light dark;
+	--ground: #f4f3ec;
+	--ink: #191919;
+	--ink-2: #626260;
+	--ink-3: #7b7b78;
+	--rule: #ddddd8;
+	--rule-2: #c5c5c1;
+}
+
+@media (prefers-color-scheme: dark) {
 	:root {
-		color-scheme: light dark;
-		--color-ground: #f4f3ec;
-		--color-ink: #191919;
-		--color-ink-2: #626260;
-		--color-ink-3: #7b7b78;
-		--color-rule: #ddddd8;
-		--color-rule-2: #c5c5c1;
+		--ground: #17100e;
+		--ink: #f4f3ec;
+		--ink-2: #acaca8;
+		--ink-3: #949491;
+		--rule: #313130;
+		--rule-2: #4a4a49;
 	}
+}
 
-	@media (prefers-color-scheme: dark) {
-		:root {
-			--color-ground: #17100e;
-			--color-ink: #f4f3ec;
-			--color-ink-2: #acaca8;
-			--color-ink-3: #949491;
-			--color-rule: #313130;
-			--color-rule-2: #4a4a49;
-		}
-	}
+@theme inline {
+	--color-ground: var(--ground);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-rule: var(--rule);
+	--color-rule-2: var(--rule-2);
+	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }

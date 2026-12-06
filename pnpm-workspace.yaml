@@ -1,0 +1,28 @@
+# Supply chain settings. pnpm 10 reads these from this file.
+
+# Resolve only versions published at least 7 days ago (minutes). Most
+# compromised releases are found and pulled from the registry within days.
+minimumReleaseAge: 10080
+
+# Refuse a version whose publish trust is weaker than an earlier version of
+# the same package (for example provenance present before, missing now).
+trustPolicy: no-downgrade
+
+# Exact versions reviewed and allowed despite a trust downgrade. Each entry
+# says why. Remove an entry when nothing depends on that version any more.
+trustPolicyExclude:
+  # Via svelte-check. Same publisher as 4.0.2, two days later (2024-12-18).
+  # Tarball diff against 4.0.2: TypeScript declaration types only, no
+  # install scripts.
+  - chokidar@4.0.3
+
+# Transitive dependencies may only come from the registry, never from git
+# repositories or tarball URLs.
+blockExoticSubdeps: true
+
+# Fail the install when a dependency has a build script that is not in
+# onlyBuiltDependencies. pnpm 10 already skips such scripts; this makes it loud.
+strictDepBuilds: true
+
+# Packages allowed to run install scripts. Empty until one is needed.
+onlyBuiltDependencies: []
