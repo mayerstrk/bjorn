@@ -22,8 +22,9 @@
 			{name}
 		</h1>
 		<p class="m-0 text-ink-2">{headline} · {location}</p>
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- external URLs; resolve() is for app routes -->
 		<ul class="m-0 mt-3 flex list-none gap-6 p-0 text-sm">
-			{#each links as link}
+			{#each links as link (link.href)}
 				<li>
 					<a
 						href={link.href}
@@ -36,10 +37,11 @@
 				</li>
 			{/each}
 		</ul>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</header>
 
 	<section class="mt-16 flex flex-col gap-4">
-		{#each summary as paragraph}
+		{#each summary as paragraph (paragraph)}
 			<p class="m-0">{paragraph}</p>
 		{/each}
 	</section>
@@ -51,7 +53,7 @@
 			Experience
 		</h2>
 		<ol class="m-0 flex list-none flex-col gap-12 p-0">
-			{#each roles as role}
+			{#each roles as role (`${role.organization} ${role.period}`)}
 				<li>
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6">
 						<h3 class="m-0 text-base font-normal text-ink">
@@ -65,7 +67,7 @@
 					<ul
 						class="m-0 mt-3 flex list-disc flex-col gap-2 pl-5 text-sm text-ink-2 marker:text-rule-2"
 					>
-						{#each role.points as point}
+						{#each role.points as point (point)}
 							<li>{point}</li>
 						{/each}
 					</ul>
@@ -83,7 +85,7 @@
 		<dl
 			class="m-0 grid grid-cols-1 gap-x-6 gap-y-3 text-sm md:grid-cols-[9rem_1fr]"
 		>
-			{#each skills as group}
+			{#each skills as group (group.area)}
 				<dt class="text-ink">{group.area}</dt>
 				<dd class="m-0 text-ink-2 max-md:mb-2">{group.items.join(', ')}</dd>
 			{/each}
@@ -97,7 +99,7 @@
 			Education
 		</h2>
 		<ul class="m-0 flex list-none flex-col gap-6 p-0 text-sm">
-			{#each education as study}
+			{#each education as study (study.subject)}
 				<li>
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6">
 						<span class="text-ink">{study.subject}, {study.institution}</span>
