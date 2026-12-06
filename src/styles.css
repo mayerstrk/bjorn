@@ -37,33 +37,16 @@
 	--window: rgb(25 23 36 / 0.75); /* base at the WezTerm window opacity */
 }
 
-/* The desktop: the dusk sky of the pink city wallpaper, drawn from its palette. */
+/* The desktop: the pink city wallpaper (amtoine/wallpapers, other/0031),
+   with its palette swatches painted out, scaled to 1280px and blurred like
+   the desktop behind the WezTerm window. */
 .desktop {
-	background-color: #1a2133;
-	background-image:
-		radial-gradient(
-			ellipse 70% 55% at 8% 8%,
-			#d97e96 0%,
-			rgb(217 126 150 / 0.55) 35%,
-			transparent 70%
-		),
-		radial-gradient(ellipse 60% 45% at 85% 10%, #496886 0%, transparent 70%),
-		linear-gradient(
-			170deg,
-			#496886 0%,
-			#635373 35%,
-			#a36584 55%,
-			#152b42 80%,
-			#011826 100%
-		);
-	background-attachment: fixed;
+	background: #1a2133 url('/images/wallpaper-blurred.webp') center / cover fixed;
 }
 
-/* The terminal window over it: translucent, blurring what is behind. */
+/* The terminal window over it, at the WezTerm window opacity. */
 .window {
 	background: var(--window);
-	-webkit-backdrop-filter: blur(24px);
-	backdrop-filter: blur(24px);
 }
 
 @theme inline {
