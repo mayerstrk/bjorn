@@ -25,33 +25,53 @@
 		U+2215, U+FEFF, U+FFFD;
 }
 
+/* Rose Pine, the WezTerm theme, for the window. */
 :root {
-	color-scheme: light dark;
-	--ground: #ffffff;
-	--ink: #111111;
-	--ink-2: #555555;
-	--ink-3: #6b6b6b;
-	--rule: #e5e5e5;
-	--rule-2: #c8c8c8;
+	color-scheme: dark;
+	--ink: #e0def4; /* text */
+	--ink-2: #908caa; /* subtle */
+	--ink-3: #6e6a86; /* muted */
+	--rule: #26233a; /* overlay */
+	--rule-2: #524f67; /* highlight high */
+	--accent: #ebbcba; /* rose */
+	--window: rgb(25 23 36 / 0.75); /* base at the WezTerm window opacity */
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--ground: #1c1d21;
-		--ink: #e6e6e6;
-		--ink-2: #a9abb1;
-		--ink-3: #9d9fa6;
-		--rule: #2f3036;
-		--rule-2: #4a4b52;
-	}
+/* The desktop: the dusk sky of the pink city wallpaper, drawn from its palette. */
+.desktop {
+	background-color: #1a2133;
+	background-image:
+		radial-gradient(
+			ellipse 70% 55% at 8% 8%,
+			#d97e96 0%,
+			rgb(217 126 150 / 0.55) 35%,
+			transparent 70%
+		),
+		radial-gradient(ellipse 60% 45% at 85% 10%, #496886 0%, transparent 70%),
+		linear-gradient(
+			170deg,
+			#496886 0%,
+			#635373 35%,
+			#a36584 55%,
+			#152b42 80%,
+			#011826 100%
+		);
+	background-attachment: fixed;
+}
+
+/* The terminal window over it: translucent, blurring what is behind. */
+.window {
+	background: var(--window);
+	-webkit-backdrop-filter: blur(24px);
+	backdrop-filter: blur(24px);
 }
 
 @theme inline {
-	--color-ground: var(--ground);
 	--color-ink: var(--ink);
 	--color-ink-2: var(--ink-2);
 	--color-ink-3: var(--ink-3);
 	--color-rule: var(--rule);
 	--color-rule-2: var(--rule-2);
+	--color-accent: var(--accent);
 	--font-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
 }
