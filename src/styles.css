@@ -29,8 +29,7 @@
 :root {
 	color-scheme: dark;
 	--ink: #e0def4; /* text */
-	--ink-2: #908caa; /* subtle */
-	--ink-3: #6e6a86; /* muted */
+	--ink-2: #a7a4bf; /* subtle, lifted 28% toward text for 4.5:1 over the wallpaper */
 	--rule: #26233a; /* overlay */
 	--rule-2: #524f67; /* highlight high */
 	--accent: #ebbcba; /* rose */
@@ -58,7 +57,6 @@
 @theme inline {
 	--color-ink: var(--ink);
 	--color-ink-2: var(--ink-2);
-	--color-ink-3: var(--ink-3);
 	--color-rule: var(--rule);
 	--color-rule-2: var(--rule-2);
 	--color-accent: var(--accent);
