@@ -29,8 +29,8 @@
 	color-scheme: light dark;
 	--ground: #f4f3ec;
 	--ink: #191919;
-	--ink-2: #626260;
-	--ink-3: #7b7b78;
+	--ink-2: #45454a;
+	--ink-3: #6b6b68;
 	--rule: #ddddd8;
 	--rule-2: #c5c5c1;
 }
@@ -39,8 +39,8 @@
 	:root {
 		--ground: #17100e;
 		--ink: #f4f3ec;
-		--ink-2: #acaca8;
-		--ink-3: #949491;
+		--ink-2: #cfcfca;
+		--ink-3: #a3a3a0;
 		--rule: #313130;
 		--rule-2: #4a4a49;
 	}
