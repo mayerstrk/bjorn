@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('index page has expected h1', async ({ page }) => {
+test('home page shows the name as its h1', async ({ page }) => {
 	await page.goto('/');
 	await expect(
-		page.getByRole('heading', { name: 'Welcome to SvelteKit' })
+		page.getByRole('heading', { level: 1, name: 'Mayer Starkman' })
 	).toBeVisible();
 });
