@@ -5,7 +5,7 @@
 	font-family: 'Google Sans';
 	font-style: normal;
 	font-weight: 400;
-	font-display: swap;
+	font-display: optional;
 	src: url('/fonts/google-sans-latin-400.woff2') format('woff2');
 	unicode-range:
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -17,7 +17,7 @@
 	font-family: 'Google Sans';
 	font-style: normal;
 	font-weight: 500;
-	font-display: swap;
+	font-display: optional;
 	src: url('/fonts/google-sans-latin-500.woff2') format('woff2');
 	unicode-range:
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -105,7 +105,6 @@
 	line-height: 1;
 	letter-spacing: 0.02em;
 	opacity: 0;
-	transition: opacity 700ms ease;
 }
 
 .toolbelt-wrap.is-on .readout {

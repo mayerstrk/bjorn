@@ -2,5 +2,12 @@
 	"framework": null,
 	"installCommand": "pnpm install --frozen-lockfile",
 	"buildCommand": "pnpm run build",
-	"outputDirectory": "public"
+	"outputDirectory": "public",
+	"redirects": [
+		{
+			"source": "/mayer-starkman-resume-2025.pdf",
+			"destination": "/",
+			"permanent": true
+		}
+	]
 }
